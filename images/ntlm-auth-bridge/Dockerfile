@@ -4,7 +4,7 @@ WORKDIR /src
 COPY go.mod main.go ./
 RUN CGO_ENABLED=0 go build -trimpath -ldflags='-s -w' -o /ntlm-auth-bridge .
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add --no-cache samba-winbind-clients
 
