@@ -1,4 +1,6 @@
-FROM python:3.15.2-slim
+# syntax=docker/dockerfile:1
+
+FROM python:3.15.2-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
 
 ENV HERMES_TOOLS_MCP_HOST=0.0.0.0 \
     HERMES_TOOLS_MCP_PORT=9101 \
@@ -23,5 +25,4 @@ RUN python -m compileall -q . \
 USER 10000:10000
 
 EXPOSE 9101
-
-ENTRYPOINT ["python", "/opt/hermes-tools/hermes_tools_server.py"]
+ENTRYPOINT ["/usr/local/bin/python", "/opt/hermes-tools/hermes_tools_server.py"]

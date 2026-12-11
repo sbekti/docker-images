@@ -1,7 +1,9 @@
-FROM debian:13-slim
+# syntax=docker/dockerfile:1
 
-ARG SAMBA_MIN_VERSION="2:4.24.5"
-ARG DEBIAN_FRONTEND="noninteractive"
+FROM debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+
+ARG DEBIAN_FRONTEND=noninteractive
+ARG SAMBA_MIN_VERSION=2:4.24.5
 
 RUN printf '%s\n' \
       'deb http://deb.debian.org/debian trixie-backports main' \
@@ -19,7 +21,6 @@ RUN printf '%s\n' \
       exit 1; \
     fi \
  && rm -f /etc/samba/smb.conf \
- && apt-get clean \
  && rm -rf /var/lib/apt/lists/*
 
 COPY --chmod=755 rodc-state-check.py /usr/local/sbin/rodc-state-check
@@ -33,8 +34,6 @@ RUN if /usr/local/sbin/rodc-state-check >/dev/null 2>&1; then \
 VOLUME ["/var/lib/samba", "/etc/samba", "/run/samba"]
 
 EXPOSE 135/tcp 389/tcp 389/udp 50000-50019/tcp
-
-STOPSIGNAL SIGTERM
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
     CMD ["/entrypoint.sh", "healthcheck"]
