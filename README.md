@@ -8,6 +8,7 @@ Docker image builds, published to `ghcr.io/sbekti/<image>`.
 |-------|-------------|
 | [asterisk](images/asterisk/) | Asterisk PBX |
 | [hermes-tools](images/hermes-tools/) | Hermes MCP tools and generic seed skills |
+| [dnstt-server](images/dnstt-server/) | DNS tunnel server with a public-only SOCKS5 proxy |
 | [gateway-ui](images/gateway-ui/) | Local RouterOS control panel for Wi-Fi and Internet settings |
 | [ntlm-auth-bridge](images/ntlm-auth-bridge/) | Private HTTP adapter for Samba MS-CHAPv2 authentication |
 | [rsyslog](images/rsyslog/) | Generic non-root syslog runtime |
