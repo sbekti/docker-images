@@ -20,7 +20,7 @@ RUN apk add --no-cache git \
 FROM tailscale/tailscale:${TAILSCALE_VERSION} AS upstream
 
 # The base upstream uses for this release.
-FROM tailscale/alpine-base:3.22@sha256:912f82c91b7ccc1c9a7e9878ae66889c302eb5df7ff9bdde798fa32ffc04129f
+FROM tailscale/alpine-base:3.24@sha256:f5e0b974ffe44dffd2ed443b775f81f5ef9f168d45004240eef791871bb281f2
 
 COPY --from=build /out/tailscaled /usr/local/bin/tailscaled
 COPY --from=upstream /usr/local/bin/containerboot /usr/local/bin/containerboot
