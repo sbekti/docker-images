@@ -2,7 +2,9 @@
 # End to end: dnstt-client -> dnstt-server -> Dante -> the Internet, as in the Kubernetes pod.
 set -eu
 image=${1:-dnstt-server:test}
-commit=$(sed -n 's/^ARG DNSTT_COMMIT=//p' "$(dirname "$0")/Dockerfile")
+dockerfile="$(dirname "$0")/Dockerfile"
+commit=$(sed -n 's/^ARG DNSTT_COMMIT=//p' "$dockerfile")
+go=$(sed -n 's/^FROM .* \(golang:[^ ]*\) AS build$/\1/p' "$dockerfile")
 work=$(mktemp -d)
 pod="dnstt-test-$$"
 trap 'docker rm -f "$pod" "$pod-server" "$pod-client" >/dev/null 2>&1 || true; rm -rf "$work"' EXIT
@@ -14,7 +16,7 @@ docker run --rm --entrypoint sh "$image" -ec '
 '
 docker run --rm -v "$work:/keys" "$image" \
     -gen-key -privkey-file /keys/server.key -pubkey-file /keys/server.pub
-docker run --rm -v "$work:/out" golang:1.27.4-alpine3.24 sh -ec "
+docker run --rm -v "$work:/out" "$go" sh -ec "
     apk add --no-cache git >/dev/null
     git clone -q https://www.bamsoftware.com/git/dnstt.git /src
     cd /src && git checkout -q --detach $commit
