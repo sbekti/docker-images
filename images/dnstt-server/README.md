@@ -2,7 +2,7 @@
 
 [dnstt](https://www.bamsoftware.com/software/dnstt/) server with the
 [Dante](https://www.inet.no/dante/) SOCKS5 server, for amd64 and arm64. Clients
-such as Diglett reach the Internet through DNS queries: dnstt-server decrypts
+such as Portl reach the Internet through DNS queries: dnstt-server decrypts
 each stream and hands it to Dante on `127.0.0.1:1080`.
 
 Run the two processes side by side in one network namespace, such as one
