@@ -29,6 +29,7 @@
       "description": "Hold the radius-local base until a RouterOS device smoke test passes",
       "matchFileNames": ["images/radius-local/Dockerfile"],
       "matchPackageNames": ["alpine"],
+      "groupName": null,
       "dependencyDashboardApproval": true,
       "automerge": false
     }
