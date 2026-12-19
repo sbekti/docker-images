@@ -4,7 +4,7 @@ ARG FREERADIUS_RELEASE="release_3_2_10"
 ARG FREERADIUS_SHA256="3e9f24439ce976c04e4c56441722a3bd18677a61dd17f67bc8863eb4ed36cd4b"
 
 # Keep the RouterOS-verified base; newer releases need a device smoke test.
-FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS base
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS base
 
 FROM base AS source
 ARG FREERADIUS_RELEASE

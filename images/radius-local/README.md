@@ -38,7 +38,9 @@ or synchronization process. A deployment must install a valid configuration
 before starting it. Keep secrets out of normal logs; debug output may expose them.
 
 The RouterOS-verified Alpine base is retained. Newer bases require a device smoke
-test because Alpine 3.24.3 failed before application startup on RouterOS 7.24.5.
+test because Alpine 3.24.3 failed before application startup on RouterOS 7.24.5,
+and Alpine 3.25.0 failed on RouterOS 7.24.8 with `could not create /etc/hostname`.
+Renovate proposes base updates only after approval on the Dependency Dashboard.
 
 ```bash
 docker build -t radius-local:test images/radius-local

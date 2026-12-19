@@ -25,6 +25,13 @@
       "matchUpdateTypes": ["major"],
       "commitMessageAction": "upgrade",
       "commitMessageSuffix": "(major)"
+    },
+    {
+      "description": "Hold the radius-local base until a RouterOS device smoke test passes",
+      "matchFileNames": ["images/radius-local/Dockerfile"],
+      "matchPackageNames": ["alpine"],
+      "dependencyDashboardApproval": true,
+      "automerge": false
     }
   ],
   "schedule": ["* * * * 5"],
