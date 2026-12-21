@@ -20,7 +20,7 @@ Docker image builds, published to `ghcr.io/sbekti/<image>`.
 ## Usage
 
 ```bash
-docker pull ghcr.io/sbekti/radius-local:v2.0.0
+docker pull ghcr.io/sbekti/radius-local:v4.0.3
 ```
 
 ## Releasing a New Version
