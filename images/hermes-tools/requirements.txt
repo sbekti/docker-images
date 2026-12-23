@@ -1,2 +1,2 @@
-mcp==2.3.0
-starlette==1.10.0
+mcp==2.4.1
+starlette==1.11.2
